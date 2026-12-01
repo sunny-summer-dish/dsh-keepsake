@@ -1,0 +1,73 @@
+{
+  "name": "dsh-keepsake",
+  "version": "0.3.0",
+  "description": "Keepsake (留念): local, append-only memory for DeepSeek Harness. Remember, find, correct, forget; page/compact modes; optional offline embeddings. No cloud, no persona, no telemetry.",
+  "type": "module",
+  "bin": {
+    "keepsake": "bin/keepsake.mjs"
+  },
+  "exports": {
+    ".": "./plugin/index.js",
+    "./client": "./plugin/client.js",
+    "./cli": "./bin/keepsake.mjs",
+    "./store": "./src/store.mjs",
+    "./search": "./src/search.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "plugin/",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "local-first"
+  ],
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/capture.test.mjs && node test/semantic.test.mjs && node test/plugin-smoke.mjs",
+    "bench": "node bench/run.mjs",
+    "bench:semantic": "node bench/semantic.mjs",
+    "bench:replay": "node bench/replay-capture.mjs",
+    "start": "node bin/keepsake.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots",
+        "locale"
+      ]
+    },
+    "data": [
+      "~/.dsh-keepsake/ledger.jsonl",
+      "~/.dsh-keepsake/settings.json"
+    ],
+    "dataNote": "本地记忆账与设置；不联网",
+    "requires": {
+      "dsh": ">=0.2.1"
+    }
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
+  }
+}
