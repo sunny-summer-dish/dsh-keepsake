@@ -17,6 +17,7 @@
     "bin/",
     "src/",
     "plugin/",
+    "assets/",
     "cordis.patch.yml",
     "README.md",
     "CHANGELOG.md",

@@ -9,6 +9,13 @@ No cloud. No persona card. No telemetry. One JSONL file on your machine.
 > 0.3 adds two DSH surfaces, page/compact capture modes, and an optional offline
 > embedding backend. All read/write stays local.
 
+<p align="center">
+  <img src="assets/screenshot-ai.png" width="49%" alt="AI page: read-only records">
+  <img src="assets/screenshot-mine.png" width="49%" alt="User page: search, correct, forget, settings">
+</p>
+
+<sub>界面示意：布局随 DSH 主题变化，截图内记录为演示数据。</sub>
+
 ## Two surfaces
 
 | | AI page | User page |
