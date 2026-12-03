@@ -61,6 +61,40 @@ Verified against real DSH event names: `compaction/start`, `compaction/summary`,
 (starting with `【`, `<system-reminder>`, `Current runtime context`, etc.) are
 skipped.
 
+## If your context gets compacted
+
+Keepsake is built for compact-style sessions: the ledger lives **outside** the
+context window, so compaction does not delete it.
+
+```
+compaction rewrites the session context
+ledger.jsonl is a separate append-only file
+memory_find still searches it after compaction
+```
+
+`compact` records one `compaction/start` marker, not the summary. A summary is
+never stored as a user quote, so compaction cannot create a fake memory.
+
+What still depends on the agent:
+
+1. **A record has to exist.** `autoCapture` is off by default; turn it on, or
+   call `memory_remember` for the things that must survive.
+2. **The query has to hit.** Use nouns, names, dates, or a synonym from the
+   editable `src/synonyms.json`. With semantic search off, purely different
+   wording may miss.
+3. **The agent has to decide to search.** The tools stay registered after
+   compaction, but the agent may not remember that a memory exists. Add one
+   line to the profile's `AGENTS.md` or system prompt:
+
+```
+Before saying you don't remember something from an earlier page or from before
+a compaction, call memory_find with the nouns / names / dates first.
+```
+
+That line is the difference between "the memory is still there" and "the agent
+actually goes and gets it". Keepsake stores and retrieves; it does not inject
+the whole ledger into every prompt.
+
 ## What it does
 
 - **remember** — append a note, with who said it and where it came from
